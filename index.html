@@ -500,6 +500,19 @@ html.js .hi{animation-duration:.6s;animation-delay:calc(var(--d,0) * 50ms + 80ms
   .hero .lead{margin:8px 0 12px}
   .hero .meta{margin-bottom:14px}
 }
+/* keynote message video: opens in an overlay, the file loads only when opened */
+.tmwatch{margin-top:22px}
+.tmwatch svg{color:var(--red)}
+.tmwatch small{font-size:12.5px;font-weight:500;color:var(--dim)}
+.portrait.tmplay{cursor:pointer}
+.tmbadge{position:absolute;left:69.3%;top:69.3%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--red);box-shadow:0 12px 26px -10px rgba(21,32,26,.55),0 0 0 4px rgba(255,255,255,.4)}
+.tmbadge svg{width:20px;height:20px;margin-left:2px}
+.tmv{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:16px;background:rgba(8,20,14,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tmv[hidden]{display:none}
+.tmv-box{position:relative;display:flex;flex-direction:column;gap:12px;width:min(100%,420px,calc((100vh - 150px) * .68));width:min(100%,420px,calc((100dvh - 150px) * .68))}
+.tmv video{display:block;width:100%;height:auto;aspect-ratio:15/22;border-radius:20px;background:#FBF9F5;box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+.tmv .btn{width:100%}
+.tmv-x{position:absolute;top:-14px;inset-inline-end:-6px;z-index:1;width:40px;height:40px;padding:0;border-radius:50%;border:0;background:#fff;color:var(--ink);font:500 24px/1 var(--fb);cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
@@ -635,10 +648,11 @@ html.js .hi{animation-duration:.6s;animation-delay:calc(var(--d,0) * 50ms + 80ms
 <section class="blk" id="speaker" style="padding-top:0">
   <div class="wrap">
     <div class="key rv">
-      <div class="portrait" aria-hidden="true">
+      <div class="portrait tmplay" aria-hidden="true">
         <div class="orbit"></div>
         <!-- Speaker photo: cropped by CSS (.tmf) from the hosted P14 poster. To use a dedicated square photo instead, change the img src and remove the crop offsets in .tmf>img. -->
         <div class="disc"><div class="tmf"><img src="organic/LMF3-14-EN-feed.jpg" alt="Terence Mauri" width="1080" height="1350" loading="lazy" decoding="async"></div></div>
+        <span class="tmbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
       </div>
       <div>
         <div class="kicker"><span class="ar">المتحدث الرئيسي</span><span class="en">Keynote speaker</span></div>
@@ -650,6 +664,7 @@ html.js .hi{animation-duration:.6s;animation-delay:calc(var(--d,0) * 50ms + 80ms
           <span><span class="ar">الذكاء الاصطناعي</span><span class="en">Artificial intelligence</span></span>
           <span><span class="ar">التغيير والتحوّل</span><span class="en">Disruption</span></span>
         </div>
+        <button class="btn btn-line tmwatch tmplay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span class="ar">شاهد رسالته</span><span class="en">Watch his message</span><small dir="ltr">1:08</small></button>
         <div class="more"><i></i><span class="ar">متحدثون آخرون يُعلن عنهم قريبًا</span><span class="en">More speakers announced soon</span></div>
       </div>
     </div>
@@ -895,6 +910,36 @@ html.js .hi{animation-duration:.6s;animation-delay:calc(var(--d,0) * 50ms + 80ms
   <a class="btn btn-red" href="#register"><span class="ar">احجز مقعدك</span><span class="en">Reserve</span></a>
 </div>
 
+<div class="tmv" id="tmv" hidden role="dialog" aria-modal="true" aria-label="Terence Mauri">
+  <div class="tmv-box">
+    <button class="tmv-x" type="button" aria-label="Close">&times;</button>
+    <video id="tmvid" playsinline controls preload="none" width="720" height="1056"></video>
+    <a class="btn btn-red" href="#register" data-go="individual"><span class="ar">احجز مقعدك</span><span class="en">Reserve your seat</span></a>
+  </div>
+</div>
+<script>
+/* keynote message video (terence-message.mp4 in the site root) */
+(function(){
+  var box = document.getElementById('tmv'), vid = document.getElementById('tmvid'), sent = false, last = null;
+  if (!box || !vid) return;
+  function openV(e){
+    if (e) e.preventDefault();
+    last = document.activeElement;
+    if (!vid.getAttribute('src')) vid.setAttribute('src', 'terence-message.mp4');
+    box.hidden = false; document.documentElement.style.overflow = 'hidden';
+    var p = vid.play(); if (p && p.catch) p.catch(function(){});
+    if (!sent && window.fbq){ sent = true; try { fbq('trackCustom', 'KeynoteMessagePlay'); } catch(err){} }
+    var x = box.querySelector('.tmv-x'); if (x) x.focus();
+  }
+  function closeV(back){
+    vid.pause(); box.hidden = true; document.documentElement.style.overflow = '';
+    if (back && last && last.focus) last.focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.tmplay'), function(el){ el.addEventListener('click', openV); });
+  box.addEventListener('click', function(e){ if (e.target.closest('a.btn')) closeV(false); else if (e.target === box || e.target.closest('.tmv-x')) closeV(true); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !box.hidden) closeV(true); });
+})();
+</script>
 <script>
 /* ================== SETTINGS: fill these in ================== */
 const CONFIG = {
