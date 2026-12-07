@@ -287,6 +287,8 @@ select.in option{color:var(--ink)}
 @keyframes draw{to{stroke-dashoffset:0}}
 .done-box h3{font-family:var(--fd);font-weight:800;font-size:clamp(24px,3vw,31px);line-height:1.4}
 .done-box .dsub{color:var(--mute);margin-top:8px;font-size:15.5px}
+.paidnote{margin:16px auto 0;max-width:460px;padding:14px 18px;border-radius:14px;border:1.5px solid var(--gold);background:var(--goldbg);color:var(--ink);font-size:15px;line-height:1.75}
+.paidnote b{color:var(--redd);font-weight:700}
 .sv{display:none}
 .fcard[data-type=individual] .sv-individual,.fcard[data-type=delegation] .sv-delegation,.fcard[data-type=sponsor] .sv-sponsor{display:block}
 .refl{margin-top:24px;font-size:12.5px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
@@ -813,12 +815,13 @@ html.js .hi{animation-duration:.6s;animation-delay:calc(var(--d,0) * 50ms + 80ms
         <div class="done-box" id="doneBox" aria-live="polite">
           <div class="seal" aria-hidden="true"><svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle class="bg" cx="48" cy="48" r="45"/><circle class="cr" cx="48" cy="48" r="45"/><path class="ck" d="M33 49l10 10 20-22"/></svg></div>
           <div class="sv sv-individual">
-            <h3><span class="ar">تم تسجيلك، نشوفك في المنتدى</span><span class="en">You're registered. See you at the forum.</span></h3>
-            <p class="dsub"><span class="ar">احتفظ برقم تسجيلك، بتحتاجه يوم المنتدى.</span><span class="en">Keep your registration number. You'll need it on forum day.</span></p>
+            <h3><span class="ar">وصلنا تسجيلك</span><span class="en">We've received your registration</span></h3>
+            <p class="paidnote"><span class="ar"><b>حضور المنتدى برسوم.</b> فريق الأكاديمية بيتواصل معك قريبًا عشان يأكد مقعدك ويوضح لك طريقة الدفع، ومقعدك يتأكد بعد الدفع.</span><span class="en"><b>Attending the forum is paid.</b> The academy team will contact you shortly to confirm your seat and explain how to pay. Your seat is confirmed once payment is made.</span></p>
+            <p class="dsub"><span class="ar">احتفظ برقم تسجيلك للمتابعة.</span><span class="en">Keep your registration number for follow-up.</span></p>
           </div>
           <div class="sv sv-delegation">
             <h3><span class="ar">وصلنا طلب مقاعد فريقك</span><span class="en">We've received your team's seat request</span></h3>
-            <p class="dsub"><span class="ar">فريقنا بيتواصل معك قريبًا لإكمال التفاصيل.</span><span class="en">Our team will contact you shortly to complete the details.</span></p>
+            <p class="paidnote"><span class="ar"><b>مقاعد المنتدى برسوم.</b> فريق الأكاديمية بيتواصل معك قريبًا عشان يأكد عدد المقاعد ويوضح لك طريقة الدفع، والمقاعد تتأكد بعد الدفع.</span><span class="en"><b>Forum seats are paid.</b> The academy team will contact you shortly to confirm the number of seats and explain how to pay. Seats are confirmed once payment is made.</span></p>
           </div>
           <div class="sv sv-sponsor">
             <h3><span class="ar">وصلنا طلب الرعاية</span><span class="en">Sponsorship request received</span></h3>
