@@ -229,6 +229,9 @@ h2 .g{color:var(--green)}
 .pklink svg{width:16px;height:16px}
 .pkbox{margin:16px auto 0;max-width:460px;padding:16px 18px;border-radius:14px;border:1.5px solid var(--green);background:var(--greenl);font-size:14.5px;line-height:1.7;color:var(--ink)}
 .pkbox .btn{width:100%;margin-top:12px;--h:50px}
+.pkgal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -4px 0;padding:4px 4px 10px;-webkit-overflow-scrolling:touch}
+.pkgal img{flex:none;width:88%;max-width:420px;height:auto;aspect-ratio:1200/848;border-radius:10px;border:1px solid var(--line);background:#fff;scroll-snap-align:center;box-shadow:0 10px 24px -18px rgba(21,32,26,.5)}
+.pkhint{display:block;font-size:12.5px;color:var(--dim);margin-top:2px}
 .btn-green{color:#fff;background:linear-gradient(135deg,var(--green2),var(--greend));box-shadow:0 14px 30px -14px rgba(8,57,31,.6)}
 .ev{display:flex;align-items:center;gap:20px;margin-top:26px;padding:22px 24px;border-radius:22px;background:linear-gradient(150deg,var(--red2),var(--redd));color:#fff;box-shadow:0 24px 50px -26px rgba(126,11,16,.7)}
 .ev .d{font-family:var(--fd);font-weight:800;font-size:56px;line-height:.9}
@@ -842,14 +845,16 @@ html.js .hi{animation-duration:.6s;animation-delay:calc(var(--d,0) * 50ms + 80ms
           <div class="sv sv-delegation">
             <h3><span class="ar">وصلنا طلب مقاعد فريقك</span><span class="en">We've received your team's seat request</span></h3>
             <p class="paidnote"><span class="ar"><b>مقاعد المنتدى برسوم.</b> فريق الأكاديمية بيتواصل معك قريبًا عشان يأكد عدد المقاعد ويوضح لك طريقة الدفع، والمقاعد تتأكد بعد الدفع.</span><span class="en"><b>Forum seats are paid.</b> The academy team will contact you shortly to confirm the number of seats and explain how to pay. Seats are confirmed once payment is made.</span></p>
-            <div class="pkbox"><span class="ar">شارك ملف الباقات مع إدارتك أو قسم المالية، فيه باقات مقاعد الفرق وبرنامج المنتدى.</span><span class="en">Share the packages file with your management or finance team. It has the team seat packages and the forum agenda.</span>
+            <div class="pkbox"><span class="ar">هذي باقات مقاعد الفرق وبرنامج المنتدى. حمّل الملف وشاركه مع إدارتك أو قسم المالية.</span><span class="en">Here are the team seat packages and the forum agenda. Download the file and share it with your management or finance team.</span>
+              <div class="pkgal" aria-label="LMF3 packages"></div><span class="pkhint"><span class="ar">اسحب لتشوف كل الصفحات</span><span class="en">Swipe to see all pages</span></span>
               <a class="btn btn-green" href="files/LMF3-Packages.pdf" download="LMF3-Packages.pdf" data-dl="after-team"><svg aria-hidden="true"><use href="#i-dl"/></svg><span class="ar">حمّل ملف الباقات</span><span class="en">Download the packages file</span></a>
             </div>
           </div>
           <div class="sv sv-sponsor">
             <h3><span class="ar">وصلنا طلب الرعاية</span><span class="en">Sponsorship request received</span></h3>
             <p class="dsub"><span class="ar">فريق الشراكات بيتواصل معك قريبًا بتفاصيل الباقات.</span><span class="en">Our partnerships team will contact you shortly with the package details.</span></p>
-            <div class="pkbox"><span class="ar">وهذا ملف الباقات عشان تراجع مزايا كل فئة مع فريقك.</span><span class="en">Here is the packages file so you can review each tier with your team.</span>
+            <div class="pkbox"><span class="ar">هذي باقات الرعاية ومزايا كل فئة. حمّل الملف وراجعه مع فريقك.</span><span class="en">Here are the sponsorship tiers and what each includes. Download the file to review with your team.</span>
+              <div class="pkgal" aria-label="LMF3 packages"></div><span class="pkhint"><span class="ar">اسحب لتشوف كل الصفحات</span><span class="en">Swipe to see all pages</span></span>
               <a class="btn btn-green" href="files/LMF3-Packages.pdf" download="LMF3-Packages.pdf" data-dl="after-sponsor"><svg aria-hidden="true"><use href="#i-dl"/></svg><span class="ar">حمّل ملف الباقات</span><span class="en">Download the packages file</span></a>
             </div>
           </div>
@@ -1172,6 +1177,13 @@ function trackDone(type, ref, seats){
   } catch(e){}
 }
 
+document.querySelectorAll('.pkgal').forEach(g => {
+  for (let i = 1; i <= 16; i++){
+    const im = new Image(); im.loading = 'lazy'; im.decoding = 'async'; im.width = 1200; im.height = 848;
+    im.src = 'files/packages/p' + String(i).padStart(2,'0') + '.jpg'; im.alt = 'LMF3 packages, page ' + i;
+    g.appendChild(im);
+  }
+});
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-dl]'); if (!a) return;
   try {
