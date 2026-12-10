@@ -273,6 +273,10 @@ select.in option{color:var(--ink)}
 .f.bad .in{border-color:#E0574F;box-shadow:0 0 0 4px rgba(224,87,79,.1);background:#fff}
 .f.bad .err{display:block}
 .only-delegation,.only-sponsor{display:none}
+.fcard[data-type=sponsor] .no-sponsor{display:none}
+.f.paidack > label.check{color:var(--ink);padding:12px 14px;border-radius:14px;border:1.5px solid var(--gold);background:var(--goldbg)}
+.paidack .check b{color:var(--redd);font-weight:700}
+.f.bad.paidack .check{border-color:#E0574F}
 .fcard[data-type=delegation] .only-delegation,.fcard[data-type=sponsor] .only-sponsor{display:flex}
 .check{display:flex;gap:12px;align-items:flex-start;margin-top:4px;font-size:13.5px;line-height:1.6;color:var(--mute);cursor:pointer}
 .check input{position:absolute;opacity:0;pointer-events:none}
@@ -823,6 +827,10 @@ html.js .hi{animation-duration:.6s;animation-delay:calc(var(--d,0) * 50ms + 80ms
                 <option value="other" data-ar="أخرى" data-en="Other">أخرى</option>
               </select>
             </div>
+            <div class="f full no-sponsor paidack">
+              <label class="check"><input type="checkbox" name="paidack" id="paidack" required><span class="bx"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><span class="ar"><b>أعرف إن مقاعد المنتدى مدفوعة</b>، وإن فريق الأكاديمية بيتواصل معي لإكمال الدفع، والمقعد يتأكد بعد الدفع. <em>*</em></span><span class="en"><b>I understand forum seats are paid.</b> The academy team will contact me to complete payment, and the seat is confirmed once paid. <em>*</em></span></span></label>
+              <span class="err"></span>
+            </div>
             <div class="f full">
               <label class="check"><input type="checkbox" name="consent" id="consent"><span class="bx"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><span class="ar">أوافق على استلام التذكيرات وتحديثات المنتدى عبر البريد وواتساب والرسائل النصية.</span><span class="en">I agree to receive reminders and forum updates by email, WhatsApp and SMS.</span></span></label>
             </div>
@@ -1004,7 +1012,7 @@ const store = {
 const T = {
   ar:{ title:'منتدى القيادة والإدارة 3 | احجز مقعدك',
        btn:{individual:'أكّد تسجيلي', delegation:'احجز مقاعد الفريق', sponsor:'أرسل طلب الرعاية'},
-       req:'هذا الحقل مطلوب', email:'اكتب بريد إلكتروني صحيح', phone:'اكتب رقم هاتف صحيح', phoneOm:'اكتب رقم عماني من 8 أرقام، يبدأ بـ 9 أو 7',
+       req:'هذا الحقل مطلوب', paid:'أكّد إنك عارف إن المقاعد مدفوعة عشان تكمل التسجيل', email:'اكتب بريد إلكتروني صحيح', phone:'اكتب رقم هاتف صحيح', phoneOm:'اكتب رقم عماني من 8 أرقام، يبدأ بـ 9 أو 7',
        seats:'عدد المقاعد من 10 إلى 50', net:'ما قدرنا نرسل الطلب الحين. تأكد من الإنترنت وحاول مرة ثانية.',
        srv:'ما قدرنا نكمل التسجيل. راجع البيانات وحاول مرة ثانية.', copy:'نسخ', copied:'تم النسخ',
        aLang:'Switch to English', aSeg:'نوع التسجيل', aCc:'رمز الدولة',
@@ -1013,7 +1021,7 @@ const T = {
        live:'انطلق المنتدى' },
   en:{ title:'Leadership & Management Forum 3 | Reserve your seat',
        btn:{individual:'Confirm my registration', delegation:'Reserve team seats', sponsor:'Send sponsorship request'},
-       req:'This field is required', email:'Enter a valid email', phone:'Enter a valid phone number', phoneOm:'Enter an 8-digit Omani mobile number starting with 9 or 7',
+       req:'This field is required', paid:'Please confirm you understand seats are paid to continue', email:'Enter a valid email', phone:'Enter a valid phone number', phoneOm:'Enter an 8-digit Omani mobile number starting with 9 or 7',
        seats:'Enter a number of seats between 10 and 50', net:"We couldn't send your request. Check your connection and try again.",
        srv:"We couldn't complete your registration. Check your details and try again.", copy:'Copy', copied:'Copied',
        aLang:'التبديل إلى العربية', aSeg:'Registration type', aCc:'Country code',
@@ -1247,10 +1255,11 @@ function validate(){
     const sv = $('#seats').value.trim(), sn = Number(sv);
     if (!(sv !== '' && Number.isInteger(sn) && sn >= 10 && sn <= 50)){ mark('seats','seats'); first = first || 'seats'; } else mark('seats', null);
   } else mark('seats', null);
+  if (type !== 'sponsor' && !$('#paidack').checked){ mark('paidack','paid'); first = first || 'paidack'; } else mark('paidack', null);
   if (first){ $('#' + first).focus({preventScroll:true}); $('#' + first).scrollIntoView({behavior:'smooth', block:'center'}); }
   return !first;
 }
-['name','title','org','sector','email','phone','seats'].forEach(id => {
+['name','title','org','sector','email','phone','seats','paidack'].forEach(id => {
   const el = $('#' + id);
   el.addEventListener('input', () => { if (el.closest('.f').classList.contains('bad')) mark(id, null); });
   el.addEventListener('change', () => { if (el.closest('.f').classList.contains('bad')) mark(id, null); });
@@ -1269,7 +1278,7 @@ form.addEventListener('submit', async e => {
     phone: (fd.get('cc') === 'other' ? '+' : fd.get('cc') + ' ') + normPhone(fd.get('phone'), fd.get('cc')),
     seats: type === 'delegation' ? +fd.get('seats') : (type === 'individual' ? 1 : 0),
     tier: type === 'sponsor' ? fd.get('tier') : '',
-    heard: fd.get('heard') || '', consent: fd.get('consent') ? 'Yes' : 'No',
+    paid_ack: type === 'sponsor' ? '' : (fd.get('paidack') ? 'Yes' : 'No'), heard: fd.get('heard') || '', consent: fd.get('consent') ? 'Yes' : 'No',
     lang, utm_source: utm.utm_source || '', utm_medium: utm.utm_medium || '', utm_campaign: utm.utm_campaign || '',
     utm_content: utm.utm_content || '', utm_term: utm.utm_term || '', click_id: clickId,
     referrer: document.referrer || '', page: location.href.split('#')[0],
