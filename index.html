@@ -277,6 +277,10 @@ select.in option{color:var(--ink)}
 .f.paidack > label.check{color:var(--ink);padding:12px 14px;border-radius:14px;border:1.5px solid var(--gold);background:var(--goldbg)}
 .paidack .check b{color:var(--redd);font-weight:700}
 .f.bad.paidack .check{border-color:#E0574F}
+.teamnote{display:none;flex-direction:column;align-items:flex-start;gap:10px;margin:0 0 18px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--gold);background:var(--goldbg);font-size:14px;line-height:1.7;color:var(--ink)}
+.teamnote b{color:var(--redd);font-weight:700}
+.tn-btn{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--green);background:#fff;color:var(--green);font:600 14px var(--fb);cursor:pointer}
+.tn-btn:hover{background:var(--green);color:#fff}
 .fcard[data-type=delegation] .only-delegation,.fcard[data-type=sponsor] .only-sponsor{display:flex}
 .check{display:flex;gap:12px;align-items:flex-start;margin-top:4px;font-size:13.5px;line-height:1.6;color:var(--mute);cursor:pointer}
 .check input{position:absolute;opacity:0;pointer-events:none}
@@ -744,6 +748,11 @@ html.js .hi{animation-duration:.6s;animation-delay:calc(var(--d,0) * 50ms + 80ms
             <label><input type="radio" name="type" value="sponsor"><span class="opt"><b><span class="ar">رعاية</span><span class="en">Sponsorship</span></b><small><span class="ar">بلاتيني، ذهبي، فضي</span><span class="en">Platinum, Gold, Silver</span></small></span></label>
           </div>
 
+          <div class="teamnote only-delegation" role="note">
+            <p><span class="ar"><b>هذا الخيار للجهات اللي تحجز لفريق من 10 موظفين أو أكثر.</b> تسجّل لنفسك بس؟ اختر الحضور الفردي.</span><span class="en"><b>This option is for organisations booking 10 or more seats for their staff.</b> Registering only yourself? Choose individual.</span></p>
+            <button type="button" class="tn-btn" data-go="individual"><span class="ar">أسجّل لنفسي (مقعد واحد)</span><span class="en">Register just me (one seat)</span></button>
+          </div>
+
           <div class="grid">
             <div class="f full">
               <label for="name"><span class="ar">الاسم الكامل</span><span class="en">Full name</span> <em>*</em></label>
@@ -797,7 +806,7 @@ html.js .hi{animation-duration:.6s;animation-delay:calc(var(--d,0) * 50ms + 80ms
             </div>
             <div class="f full only-delegation">
               <label for="seats"><span class="ar">عدد المقاعد</span><span class="en">Number of seats</span> <em>*</em></label>
-              <input class="in" id="seats" name="seats" type="number" inputmode="numeric" min="10" max="50" step="1" value="10" dir="ltr">
+              <input class="in" id="seats" name="seats" type="number" inputmode="numeric" min="10" max="50" step="1" value="" dir="ltr" data-ar="اكتب عدد موظفيك من 10 إلى 50" data-en="Your staff count, 10 to 50">
               <span class="hint"><span class="ar">نحجز لمؤسستك من 10 إلى 50 مقعد، وفريقنا بيتواصل معك لإكمال التفاصيل.</span><span class="en">We reserve 10 to 50 seats per organisation. Our team will contact you to complete the details.</span></span>
               <a class="pklink" href="files/LMF3-Packages.pdf" download="LMF3-Packages.pdf" data-dl="form-team"><svg aria-hidden="true"><use href="#i-dl"/></svg><span class="ar">حمّل ملف الباقات قبل ما تسجّل</span><span class="en">Download the packages file first</span></a>
               <span class="err"></span>
@@ -1343,7 +1352,7 @@ $('#copyRef').addEventListener('click', async () => {
 });
 $('#againBtn').addEventListener('click', () => {
   card.classList.remove('done','is-preview','is-dup','is-blind','no-mail');
-  form.reset(); setType('individual'); $('#seats').value = 10;
+  form.reset(); setType('individual'); $('#seats').value = '';
   if (heardMap[src]) heard.value = heardMap[src];
   setEmpty(); onScroll();
   setLang(lang); $('#name').focus();
