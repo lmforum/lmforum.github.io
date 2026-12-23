@@ -269,6 +269,7 @@ select.in option{color:var(--ink)}
 .phone select{flex:none;width:112px;padding-inline-end:30px;background-position:right 12px center!important}
 .phone input{flex:1;min-width:0;text-align:left;letter-spacing:.03em}
 .hint{font-size:12.5px;color:var(--dim)}
+.pricenote{display:block;margin:0 0 8px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--gold);background:var(--goldbg);font-size:15px;font-weight:700;line-height:1.6;color:var(--ink)}
 .err{display:none;font-size:12.5px;color:#C21D16;font-weight:500}
 .f.bad .in{border-color:#E0574F;box-shadow:0 0 0 4px rgba(224,87,79,.1);background:#fff}
 .f.bad .err{display:block}
@@ -806,7 +807,8 @@ html.js .hi{animation-duration:.6s;animation-delay:calc(var(--d,0) * 50ms + 80ms
             </div>
             <div class="f full only-delegation">
               <label for="seats"><span class="ar">عدد المقاعد</span><span class="en">Number of seats</span> <em>*</em></label>
-              <input class="in" id="seats" name="seats" type="number" inputmode="numeric" min="10" max="50" step="1" value="" dir="ltr" data-ar="اكتب عدد موظفيك من 10 إلى 50" data-en="Your staff count, 10 to 50">
+              <span class="pricenote" id="seats-price"><span class="ar">الباقات من 2,750 ر.ع لـ10 مقاعد</span><span class="en">Packages from OMR 2,750 for 10 seats</span></span>
+              <input class="in" id="seats" aria-describedby="seats-price" name="seats" type="number" inputmode="numeric" min="10" max="50" step="1" value="" dir="ltr" data-ar="اكتب عدد موظفيك من 10 إلى 50" data-en="Your staff count, 10 to 50">
               <span class="hint"><span class="ar">نحجز لمؤسستك من 10 إلى 50 مقعد، وفريقنا بيتواصل معك لإكمال التفاصيل.</span><span class="en">We reserve 10 to 50 seats per organisation. Our team will contact you to complete the details.</span></span>
               <a class="pklink" href="files/LMF3-Packages.pdf" download="LMF3-Packages.pdf" data-dl="form-team"><svg aria-hidden="true"><use href="#i-dl"/></svg><span class="ar">حمّل ملف الباقات قبل ما تسجّل</span><span class="en">Download the packages file first</span></a>
               <span class="err"></span>
